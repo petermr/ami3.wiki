@@ -1,3 +1,3 @@
 Welcome to the ami3 wiki!
 
-(@remkop suggested this - great idea)
+Feel free to add pages or improve existing ones.
