@@ -42,6 +42,11 @@ https://github.com/petermr/ami3/blob/master/src/test/resources/org/contentmine/a
 https://github.com/petermr/ami3/blob/master/src/test/resources/org/contentmine/ami/battery10/PMC3463005/pdfimages/image.6.2.86_509.389_714/octree/channel.ce4dd2.png.thin.png
 ![](https://github.com/petermr/ami3/blob/master/src/test/resources/org/contentmine/ami/battery10/PMC3463005/pdfimages/image.6.2.86_509.389_714/octree/channel.ce4dd2.png.thin.png)
 
+## pixel islands
+channel.1d1ce2.png.island_1_726.png
+https://github.com/petermr/ami3/blob/master/src/test/resources/org/contentmine/ami/battery10/PMC3463005/pdfimages/image.6.2.86_509.389_714/octree/channel.1d1ce2.png.island_1_726.png
+
+![](https://github.com/petermr/ami3/blob/master/src/test/resources/org/contentmine/ami/battery10/PMC3463005/pdfimages/image.6.2.86_509.389_714/octree/channel.1d1ce2.png.island_1_726.png)
 
 
 ## picocli options
