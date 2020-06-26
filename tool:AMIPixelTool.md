@@ -31,6 +31,7 @@ https://github.com/petermr/ami3/blob/master/src/test/resources/org/contentmine/a
 
 ## processed binary images
 
+https://github.com/petermr/ami3/blob/master/src/test/resources/org/contentmine/ami/battery10/PMC3463005/pdfimages/image.6.2.86_509.389_714/octree/channel.ce4dd2.png.thin.png
 ![](https://github.com/petermr/ami3/blob/master/src/test/resources/org/contentmine/ami/battery10/PMC3463005/pdfimages/image.6.2.86_509.389_714/octree/channel.ce4dd2.png.thin.png)
 
 
