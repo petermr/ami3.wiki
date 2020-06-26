@@ -54,6 +54,22 @@ battery10/PMC3463005/pdfimages/image.6.2.86_509.389_714/octree/channel.1d1ce2.pn
 
 https://github.com/petermr/ami3/blob/master/src/test/resources/org/contentmine/ami/battery10/PMC3463005/pdfimages/image.6.2.86_509.389_714/octree/channel.1d1ce2.png.volt.svg
 
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<svg height="337.5" width="770.5" xmlns="http://www.w3.org/2000/svg">
+ <g>
+  <g>
+   <rect x="596.0" y="101.0" width="1.0" height="1.0" style="fill:magenta;stroke:none;"/>
+   <rect x="597.0" y="101.0" width="1.0" height="1.0" style="fill:magenta;stroke:none;"/>
+   <rect x="596.0" y="102.0" width="1.0" height="1.0" style="fill:magenta;stroke:none;"/>
+   <rect x="595.0" y="102.0" width="1.0" height="1.0" style="fill:magenta;stroke:none;"/>
+   <rect x="598.0" y="101.0" width="1.0" height="1.0" style="fill:magenta;stroke:none;"/>
+   <rect x="595.0" y="103.0" width="1.0" height="1.0" style="fill:magenta;stroke:none;"/>
+   <rect x="599.0" y="101.0" width="1.0" height="1.0" style="fill:magenta;stroke:none;"/>
+   <rect x="595.0" y="104.0" width="1.0" height="1.0" style="fill:magenta;stroke:none;"/>
+
+```
+
 
 ## picocli options
 ```
