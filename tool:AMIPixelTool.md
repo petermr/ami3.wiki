@@ -9,8 +9,19 @@ Description
 Analyzes bitmaps - generally binary, but may be oligochrome.
 Creates pixelIslands.
 ```
+## filestore/ctree
+The output of `pixel` can be complex since we may divide in several ways under `pdfimages`:
+* colour channels
+* pixel islands
+* image processing
 
-##picocli options
+
+
+https://github.com/petermr/ami3/blob/master/src/test/resources/org/contentmine/ami/battery10/PMC3463005/pdfimages/image.6.2.86_509.389_714/octree/channel.1d1ce2.png
+
+
+
+## picocli options
 ```
 Options
 =======
