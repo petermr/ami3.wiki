@@ -11,9 +11,7 @@ to other resources, especially Wikidata). There are many ways for dictionary aut
 
 ## context
 
-Although `ami` and `amidict` are distributed in the same program (`ami3`) and use the `picocli` commandline they are separate and may use different mnemonics.  `amidict`  has several subcommands (`create`, `display`, `search` , etc.)
- 
-There are several `picocli` Options required to control the input and output and not many defaults. We may try to streamline this later.
+see [](./amidict.md) for relation to `amidict` and general commands.
 
 ## help
 `amidict --help` or `amidict <subcommand> --help`
