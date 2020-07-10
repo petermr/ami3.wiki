@@ -24,6 +24,19 @@ e.g. `amidict create --help`
 
 ```
 amidict <input and output> create <options>
+```
+
+### input and output options
+The most important are:
+* `--dictionary` . This is the name of the dictionary and occurs in its title attribute and filename:
+e.g.
+dictionary `drug.xml` starts:
+```
+<?xml version="1.0" encoding="UTF-8"?> 
+  <dictionary title="drug" ...
+```
+
+
 
 ## create from terms in commandline
 
