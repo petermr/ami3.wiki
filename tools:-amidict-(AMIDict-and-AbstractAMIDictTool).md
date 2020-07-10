@@ -2,8 +2,13 @@
 
 ## overview
 
-`amidict` is a command that runs `AMI.java` and `AbstractAMIDictTool` and subclasses. It directly calls `main` in 
-`org.contentmine.ami.tools.AMIDict`.
+`amidict` is a command for creating, modifying or analyzing dictionaries. To *use* the dictionaries in searching,
+use:
+`ami ... search --dictionary <dict1> [<dict2>...]n 
+
+`amidict` is a wrapper command that runs `AMIDict.java` . It directly calls `main` in 
+`org.contentmine.ami.tools.AMIDict`, then `picocli` system of parsing commandlines, and then the appropriate
+subcommands through subclasses of `AbstractAMITool`.
 
 see: `org.contentmine.ami.tools/`
 `AMIDict.java` and `AbstractAMIDictTool.java`
@@ -12,7 +17,10 @@ and subcommands in
 
 `org.contentmine.ami.tools.dictionary/`
 
+## intended uses
 
+Generally `amidict` will be called once to create a dictionary and then at irregular intervals to update it and annotate it.
+It does not directly interface with the `ami` system of chainable commands.
 
 ## amidict picocli
 
