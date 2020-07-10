@@ -1,19 +1,25 @@
 # Dictionary creation using `amidict`
 
-There are several Options required to control the input and output and not many defaults. We may try to streamline this later
+## Overview 
+
+### purpose 
+To create an AMI dictionary.
+
+### description
+An AMI dictionary is fundamentally a list of `term`s (words and phrases), with variants (synonyms, abbreviations) and annotations (links
+to other resources, especially Wikidata). There are many ways for dictionary authors to select the terms, variants and annotate them ranging from typing on the commandline to searching Wikidata.
+
+## context
+
+Although `ami` and `amidict` are distributed in the same program (`ami3`) and use the `picocli` commandline they are separate and may use different mnemonics.  `amidict`  has several subcommands (`create`, `display`, `search` , etc.)
+ 
+There are several `picocli` Options required to control the input and output and not many defaults. We may try to streamline this later.
 
 ## help
-```
-amidict --help
-```
-or
-```
-amidict <subcommand> --help
-```
-e.g.
-```
-amidict create --help
-```
+`amidict --help` or `amidict <subcommand> --help`
+
+e.g. `amidict create --help`
+
 ## command
 
 ```
