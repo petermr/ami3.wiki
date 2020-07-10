@@ -8,7 +8,27 @@ use:
 
 `amidict` is a wrapper command that runs `AMIDict.java` . It directly calls `main` in 
 `org.contentmine.ami.tools.AMIDict`, then `picocli` system of parsing commandlines, and then the appropriate
-subcommands through subclasses of `AbstractAMITool`.
+subcommands through subclasses of `AbstractAMITool`. Although `ami` and `amidict` are distributed in the same program (`ami3`) and use the `picocli` commandline they are separate and may use different mnemonics.  
+
+`amidict`  has several subcommands (`create`, `display`, `search`, `translate` , etc.). 
+ 
+There are several `picocli` Options required to control the input and output and not many defaults. For example to
+*create* a dictionary you probably need a `directory` (where to put it) and a `dictionary` (what to call the dictionary).
+Examples:
+
+### --dictionary 
+
+The *name* of the dictionary (not the filename, though it may be used to read or create the filename).
+
+### --directory
+
+The directory (folder) where the dictionary/s are to be found (`display`, `search`, `translate`) or to be created (`create`). 
+
+
+ 
+There are several `picocli` Options required to control the input and output and not many defaults. We may try to streamline this later.
+ 
+
 
 see: `org.contentmine.ami.tools/`
 `AMIDict.java` and `AbstractAMIDictTool.java`
@@ -20,7 +40,8 @@ and subcommands in
 ## intended uses
 
 Generally `amidict` will be called once to create a dictionary and then at irregular intervals to update it and annotate it.
-It does not directly interface with the `ami` system of chainable commands.
+It does not directly interface with the `ami` system of chainable commands which *uses* the directories in
+ `ami ... search --dictionary ...`.
 
 ## amidict picocli
 
@@ -34,6 +55,7 @@ Usage: amidict [OPTIONS] COMMAND
 
 `amidict` is a command suite for managing dictionary:
 
+
 Parameters:
 ===========
       [@<filename>...]   One or more argument files containing options.
@@ -42,21 +64,33 @@ Options:
   -d, --dictionary=<dictionaryList>...
                          input or output dictionary name/s. for 'create' must be singular; when 'display' or
                            'translate', any number. Names should be lowercase, unique. [a-z][a-z0-9._]. Dots can be
-                           used to structure dictionaries intodirectories. Dictionary names are relative to
+                           used to structure dictionaries into directories. Dictionary names are relative to
                            'directory'. If <directory> is absent then dictionary names are absolute.
+```
+`dictionary` values (without suffix) is normally the way of referring to a dictionary.
+```
       --directory=<directory>
                          top directory containing dictionary/s. Subdirectories will use structured names (NYI). Thus
                            dictionary 'animals' is found in '<directory>/animals.xml', while 'plants.parts' is found in
                            <directory>/plants/parts.xml. Required for relative dictionary names.
+```
+ `directory` folder is often the place where all the users' dictionaries are located.
+```
   -h, --help             Show this help message and exit.
   -V, --version          Print version information and exit.
 General Options:
   -i, --input=FILE       Input filename, containing input for dictionary. its basename becomes the inputname
+```
+Mainly used  by `create`
+```
   -n, --inputname=PATH   User's basename for inputfiles (e.g. foo/bar/<basename>.txt). The default name for the
                            dictionary; required for 'terms`
   -L, --inputnamelist=PATH...
                          List of inputnames; will iterate over them, essentially compressing multiple commands into
                            one. Experimental.
+```
+These are normally used by `create` . Probably best to look at examples.
+```
 Logging Options:
   -v, --verbose          Specify multiple -v options to increase verbosity. For example, `-v -v -v` or `-vvv`. We map
                            ERROR or WARN -> 0 (i.e. always print), INFO -> 1(-v), DEBUG->2 (-vv)
