@@ -26,16 +26,23 @@ e.g. `amidict create --help`
 amidict <input and output> create <options>
 ```
 
-### input and output options
+## input and output options
 The most important are:
-* `--dictionary` . This is the name of the dictionary and occurs in its title attribute and filename:
+### `--dictionary` . 
+This is the name of the dictionary and occurs in its title attribute and filename.
+
 e.g.
-dictionary `drug.xml` starts:
+```
+--dictionary drug
+```
+creates or reads a dictionary file `drug.xml` which starts:
 ```
 <?xml version="1.0" encoding="UTF-8"?> 
   <dictionary title="drug" ...
 ```
+If the filename is changed then an error will be thrown. Note that names must start with a letter and not contain spaces, or non-alphanumeric characters `[a-z0-9_]` are allowed. 
 
+### 
 
 
 ## create from terms in commandline
