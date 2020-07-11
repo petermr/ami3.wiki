@@ -11,7 +11,7 @@ use:
 subcommands through subclasses of `AbstractAMITool`. Although `ami` and `amidict` are distributed in the same program (`ami3`) and use the `picocli` commandline they are separate and may use different mnemonics.  
 
 `amidict`  has several subcommands (`create`, `display`, `search`, `translate` , etc.). 
-* [create](./tools:-amidict-create.md)
+* [[amidict create]]
 * [display](./tools:-amidict-display.md)
 * [search](./tools:-amidict-search.md)
 * [translate](./tools:-amidict-translate.md)
