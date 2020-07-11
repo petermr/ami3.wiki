@@ -10,11 +10,11 @@ use:
 `org.contentmine.ami.tools.AMIDict`, then `picocli` system of parsing commandlines, and then the appropriate
 subcommands through subclasses of `AbstractAMITool`. Although `ami` and `amidict` are distributed in the same program (`ami3`) and use the `picocli` commandline they are separate and may use different mnemonics.  
 
-`amidict`  has several subcommands (`create`, `display`, `search`, `translate` , etc.). 
-* [[amidict create]]
-* [display](./tools:-amidict-display.md)
-* [search](./tools:-amidict-search.md)
-* [translate](./tools:-amidict-translate.md)
+`amidict`  has several subcommands 
+* [[amidict create]] creates dictionaries from wordlists, Wikipedia, Wikidata etc.
+* [[amidict display]] displays dictionaries and validates them
+* [[amidict search]] searches dictionaries for terms 
+* [[amidict translate]] translates between formats (and later human languages using Wikidata)
 
  
 There are several `picocli` Options required to control the input and output and not many defaults. For example to
