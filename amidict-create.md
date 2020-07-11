@@ -13,6 +13,13 @@ to other resources, especially Wikidata). There are many ways for dictionary aut
 
 see [[amidict]] for relation to `amidict` and general commands.
 
+Also developed in parallel with Java Tests in `org.contentmine.ami.dictionary` , see 
+https://github.com/petermr/ami3/blob/master/src/test/java/org/contentmine/ami/tools/AMIDictionaryTest.java
+
+
+
+
+
 ## help
 `amidict create --help`
 
@@ -41,9 +48,32 @@ If the filename is changed then an error will be thrown. Note that names must st
 ### 
 
 
-## create from terms in commandline
+## create from terms 
+### in Java test
+
+```	public void testCreateFromList() {
+		String cmd = " "
+				+ " -vvvv"                                     // debug output
+				+ " --dictionary myterpenes"                   // name of dictionary
+				+ " --directory=target/dictionary/create"      // where to put dictionary
+				+ " --inputname miniterpenes"                  // ??? is this needed?
+				+ " create"                                    // subcommand
+				+ " --wikilinks wikidata wikipedia"            // create linked to both Wikipedia and Wikidata (IDs)
+				+ " --terms thymol menthol borneol junkolol "  // list of terms to include in dictionary
+				+ " --informat list"                           // format of input
+				+ " --outformats xml"		               // format of dictionary
+				;
+		AbstractAMIDictTool dictionaryTool = AMIDict.execute(DictionaryCreationTool.class, cmd);
+	}
 
 ```
+### on commandline
+```
+amidict  --dictionary myterpenes  --directory=target/dictionary/create  --inputname miniterpenes \
+    create \
+      --informat list --terms thymol menthol borneol junkolol --wikilinks wikidata wikipedia --outformats xml
+```
+      
 
 ### Java test
 
