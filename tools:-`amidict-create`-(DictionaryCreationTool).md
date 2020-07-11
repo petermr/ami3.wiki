@@ -11,12 +11,12 @@ to other resources, especially Wikidata). There are many ways for dictionary aut
 
 ## context
 
-see [](./amidict.md) for relation to `amidict` and general commands.
+see [amidict](./amidict.md) for relation to `amidict` and general commands.
 
 ## help
 `amidict --help` or `amidict <subcommand> --help`
 
-e.g. `amidict create --help`
+e.g. `amidict create --help
 
 ## command
 
