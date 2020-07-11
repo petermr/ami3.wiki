@@ -4,13 +4,18 @@
 
 `amidict` is a command for creating, modifying or analyzing dictionaries. To *use* the dictionaries in searching,
 use:
-`ami ... search --dictionary <dict1> [<dict2>...]n 
+`ami ... search --dictionary <dict1> [<dict2>...]`
 
 `amidict` is a wrapper command that runs `AMIDict.java` . It directly calls `main` in 
 `org.contentmine.ami.tools.AMIDict`, then `picocli` system of parsing commandlines, and then the appropriate
 subcommands through subclasses of `AbstractAMITool`. Although `ami` and `amidict` are distributed in the same program (`ami3`) and use the `picocli` commandline they are separate and may use different mnemonics.  
 
 `amidict`  has several subcommands (`create`, `display`, `search`, `translate` , etc.). 
+* [create](tools:-amidict-create.md)
+* [display](tools:-amidict-display.md)
+* [search](tools:-amidict-search.md)
+* [translate](tools:-amidict-translate.md)
+
  
 There are several `picocli` Options required to control the input and output and not many defaults. For example to
 *create* a dictionary you probably need a `directory` (where to put it) and a `dictionary` (what to call the dictionary).
