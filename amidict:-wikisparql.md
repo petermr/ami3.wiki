@@ -108,8 +108,8 @@ the `picocli` Option `sparqlmap` is a `Map` and takes a list of name-value pairs
 ```
 --sparqlmap wikidata=Disease,p_31_instanceOf=instanceofLabel,term=DiseaseLabel,name=DiseaseLabel,_icd10=ICDcode
 ```
-The `amiName`s are 
+The `amiName`s are listed above. In addition there may be `synonym`s which will point to a field (usually an `*AltLabel`).
 ```
     --synonyms=DiseaseAltLabel"
-
 ```
+This mapping is created with a separate Option (`--sparqlmap`).
