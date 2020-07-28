@@ -81,5 +81,35 @@ Typical SPARQL output (truncated to 3 results):
 These names are chosen by the query creator. We assume that there are no constraints and we map the values later. Many names end with `Label` as Wikidata can be asked to generate these for names and descriptive strings. They need not be those used in the dictionary.
 
 ### result/s
-Each result is a separate XML `<result>` and each of these has `binding` children - the same number and order as `variable`s
+Each result is a separate XML `<result>` and each of these has `binding` children - the same number and order as `variable`s.
+The `binding`s have a single child (`literal` or `uri` - there may be others we don't know). We want their string value to be used as attributes for each `entry`. For `<uri>` we trim the leading slashes to give the Q-number.
 
+### synonyms
+The wikidata `altLabel` gives a list of comma-separated alternatives (approximate synonyms), which we split at commas.  Unfortunately these have been flattened from discrete lines (separated by line-ends) which means that words or phrases may originally have commas and these create false splits. Currently no ideas for fixing this.
+
+## mapping names
+AMIDict has the following names (might increase in future): 
+* `term`. The word or phrase which defines the concept. This is the only mandatory (MUST) attribute.
+* `name`. A human-readable word or phrase naming the concept. Often the same as `term` but might be an expansion of an acronym, etc.  SHOULD be present.
+* `wikidata` . The `Q-name` or `P-name` of the item or property. The unique identifier for the Wikidata item/property. SHOULD be present.
+* `description` A phrase used to describe the Wikidata entry (often a sentence). SHOULD be present.
+
+### P- and Q- values
+The user may also retrieve other name-value pairs. Wikidata `P-` values may take predicate values and either these or the P-name may be retrieved. Q-values are always an identifier.  The ami-names have the syntax `[p|q]-\d+-[a-z0-9]+` , e.g. `p_31_instanceof` . Current `amidict` preserves but does not use these - later versions might. 
+
+### unknown values
+Users can retrieve other values and these can be flagged and preserved with a leading underscore.
+
+### the mapping
+This has to be done by the users who created the labels in the query. Typically we map `amiName`s to `sparqlName`s, 
+`ami1=sparql1,ami2=sparql2...`
+
+the `picocli` Option `sparqlmap` is a `Map` and takes a list of name-value pairs. NOTE the commas and NO SPACES.
+```
+--sparqlmap wikidata=Disease,p_31_instanceOf=instanceofLabel,term=DiseaseLabel,name=DiseaseLabel,_icd10=ICDcode
+```
+The `amiName`s are 
+```
+    --synonyms=DiseaseAltLabel"
+
+```
