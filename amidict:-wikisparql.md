@@ -107,9 +107,23 @@ This has to be done by the users who created the labels in the query. Typically 
 the `picocli` Option `sparqlmap` is a `Map` and takes a list of name-value pairs. NOTE the commas and NO SPACES.
 ```
 --sparqlmap wikidata=Disease,p_31_instanceOf=instanceofLabel,term=DiseaseLabel,name=DiseaseLabel,_icd10=ICDcode
+
 ```
 The `amiName`s are listed above. In addition there may be `synonym`s which will point to a field (usually an `*AltLabel`).
 ```
     --synonyms=DiseaseAltLabel"
 ```
 This mapping is created with a separate Option (`--sparqlmap`).
+
+## full input
+This can be put on a single line. If you split it, you must use backslashes on Unix/MAC (??on Windows). Values in `<...>` must be replaced by your values. 
+
+```
+amidict -vv --dictionary <mydictionary> --directory=<myOutputDir> --input=<myinputFile> \
+	 create \
+	 --informat=wikisparqlxml \
+	 --sparqlmap \
+	wikidata=Disease,p_31_instanceOf=instanceofLabel,wikidataAltLabel=DiseaseAltLabel,\
+	term=DiseaseLabel,name=DiseaseLabel,_icd10=ICDCode\
+	 --synonyms=DiseaseAltLabel
+```
