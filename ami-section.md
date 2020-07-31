@@ -7,16 +7,19 @@ Splits a CTree fulltext.xml into sections dictated by the markup (e.g. JATS-XML)
 ```
 ami section --help
 Usage: ami section [OPTIONS]
-Description
-===========
-Splits XML files into sections using XPath.
-Creates names from titles of sections (or 'elem<num>.xml' if cannot)
+Splits all divisions in XML files into sections <using XPath.
+`front` and `back` uses JATS markup; `body` uses HTML. Main elements are `div` and `p`. Titles are heuristic: `@class`,
+`./<title>` `@id` are all used. Sometimes leading bold sentences  or phrases can be used.Creates names from titles of
+sections (or 'elem<num>.xml' if cannot)
 optionally writes HTML (slow) using specified stylesheet
 examples:
     --sections ALL --html nlm2html
          //not sure this works    --sections ABSTRACT ACK_FUND --write false
 
     --forcemake --extract table fig --summary figure table         // this seems to create sections OK, use this?
+
+Wiki Documentation: https://github.com/petermr/ami3/wiki/ami-section
+
 Options
 =======
       --boldsections      convert paras with bold first sentence/phrase into subsections.
