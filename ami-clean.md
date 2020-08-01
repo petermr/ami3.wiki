@@ -23,3 +23,32 @@ Options
   -h, --help       Show this help message and exit.
   -V, --version    Print version information and exit.
 ```
+
+## examples
+Source: https://github.com/petermr/ami3/blob/master/src/test/java/org/contentmine/ami/tools/AMICleanTest.java
+### delete all files of type
+
+Test: org.contentmine.ami.tools.AMICleanTest.testCleanXML()
+```
+	/**
+	 * tests cleaning XML files in a project
+	 */
+	public void testCleanXML() throws IOException {
+		File targetDir = new File(TARGET_CLEAN, "oil5/");
+		CMineTestFixtures.cleanAndCopyDir(OIL5, targetDir);
+		
+		List<File> files = new CMineGlobber().setGlob("**/*.xml").setLocation(targetDir).setRecurse(true).listFiles();
+		Assert.assertEquals("xml files", 792, files.size());
+
+		String args = " -vv "
+			+ "-p " + targetDir
+			+ " clean"
+			+ " **/*.xml"
+			;
+		AMI.execute(args);
+		
+		files = new CMineGlobber().setGlob("**/*.xml").setLocation(targetDir).setRecurse(true).listFiles();
+		Assert.assertEquals("xml files", 0, files.size());
+	}
+
+```
