@@ -24,6 +24,9 @@ Options
   -V, --version    Print version information and exit.
 ```
 
+## conventions
+See https://github.com/petermr/ami3/wiki/ami-_conventions for globbing.
+
 ## examples
 Source: https://github.com/petermr/ami3/blob/master/src/test/java/org/contentmine/ami/tools/AMICleanTest.java
 ### delete all files of type
