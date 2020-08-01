@@ -52,3 +52,8 @@ Test: org.contentmine.ami.tools.AMICleanTest.testCleanXML()
 	}
 
 ```
+On the commandline this is:
+```
+cd <parent of target>
+ami -vv -p target/clean/oil5 clean **/*.xml
+```
