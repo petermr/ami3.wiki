@@ -30,6 +30,40 @@ pre-deletes `targetDir` and copies a directory (usually from `src/test/resources
 #### public static ProjectSnippetsTree createProjectSnippetsTree(File testFile, String snippetsName) 
 Creates snippets tree. Maybe obsolete.
 
+### org.contentmine.eucl.testutil.TestUtils
 
+A wide range of comparison methods of compound objects, especially from `euclid`. Includes provision for floats, whitespace, ordering, etc.
+#### `euclid` objects
+
+some examples:
+```
+assertEquals(String, Line3, Line3, double)
+assertEquals(String, Plane3, Plane3, double)
+assertEquals(String, Point3, Point3, double)
+assertEquals(String, Point3, Vector3, Line3, double)
+assertEquals(String, Point3Vector, Point3Vector, double)
+assertEquals(String, Real2, Real2, double)
+```
+#### XML nodes and elements
+```
+assertEqualsCanonically(String, Element, Element, boolean)
+assertEqualsCanonically(String, Element, Element, boolean, boolean)
+assertEqualsCanonically(String, Node, Node)
+assertEqualsCanonically(String, String, Element, boolean)
+assertEqualsIncludingFloat(String, Node, Node, boolean, double)
+assertEqualsIncludingFloat(String, Node, Node, boolean, double, boolean)
+assertEqualsIncludingFloat(String, Node, Node, double)
+assertEqualsIncludingFloat(String, String, Node, boolean, double)
+```
+#### primitives
+```
+assertNotEquals(String, double[], double[], double)
+assertNotEquals(String, int[], int[])
+assertNotEquals(String, String[], String[])
+assertNotEqualsCanonically(String, Node, Node)
+assertObjectivelyEquals(String, double[], double[], double)
+```
+
+#### 
 
 
