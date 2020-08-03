@@ -53,3 +53,15 @@ Options
   -V, --version           Print version information and exit.
       --write             write section files (may be customised later);
 ```
+
+
+## Issues:
+
+When I run the recommended command in the help, it doesn't work (I am trying to replicate what has already been done in ami3/target/battery10):
+
+```
+ami -p liion section --forcemake --extract table fig --summary figure table
+Expected parameter for option '--extract' but found 'table'
+Usage: ami section [OPTIONS]```
+Try 'ami section --help' for more information.
+```
