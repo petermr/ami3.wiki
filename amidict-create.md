@@ -2,101 +2,13 @@
 
 ## Overview 
 
+
 ### purpose 
 To create an AMI dictionary.
 
 ### description
 An AMI dictionary is fundamentally a list of `term`s (words and phrases), with variants (synonyms, abbreviations) and annotations (links
 to other resources, especially Wikidata). There are many ways for dictionary authors to select the terms, variants and annotate them ranging from typing on the commandline to searching Wikidata.
-
-## context
-
-see [[amidict]] for relation to `amidict` and general commands.
-
-Also developed in parallel with Java Tests in `org.contentmine.ami.dictionary` , see 
-https://github.com/petermr/ami3/blob/master/src/test/java/org/contentmine/ami/tools/AMIDictionaryTest.java
-
-
-
-
-
-## help
-`amidict create --help`
-
-## command
-
-```
-amidict <input and output> create <options>
-```
-
-## input and output options
-The most important are:
-### `--dictionary` . 
-This is the name of the dictionary and occurs in its title attribute and filename.
-
-e.g.
-```
---dictionary drug
-```
-creates or reads a dictionary file `drug.xml` which starts:
-```
-<?xml version="1.0" encoding="UTF-8"?> 
-  <dictionary title="drug" ...
-```
-If the filename is changed then an error will be thrown. Note that names must start with a letter and not contain spaces, or non-alphanumeric characters `[a-z0-9_]` are allowed. 
-
-### 
-
-
-## create from terms 
-### in Java test
-
-```	public void testCreateFromList() {
-		String cmd = " "
-				+ " -vvvv"                                     // debug output
-				+ " --dictionary myterpenes"                   // name of dictionary
-				+ " --directory=target/dictionary/create"      // where to put dictionary
-				+ " --inputname miniterpenes"                  // ??? is this needed?
-				+ " create"                                    // subcommand
-				+ " --wikilinks wikidata wikipedia"            // create linked to both Wikipedia and Wikidata (IDs)
-				+ " --terms thymol menthol borneol junkolol "  // list of terms to include in dictionary
-				+ " --informat list"                           // format of input
-				+ " --outformats xml"		               // format of dictionary
-				;
-		AbstractAMIDictTool dictionaryTool = AMIDict.execute(DictionaryCreationTool.class, cmd);
-	}
-
-```
-### on commandline
-```
-amidict  --dictionary myterpenes  --directory=target/dictionary/create  --inputname miniterpenes \
-    create \
-      --informat list --terms thymol menthol borneol junkolol --wikilinks wikidata wikipedia --outformats xml
-```
-      
-
-### Java test
-
-`org.contentmine.ami.tools.AMIDictionaryTest.testCreateWikipedia()`
-
-```
-	public void testCreateWikipedia() {
-		String cmd = " "
-				+ " -vvvv"
-				+ " --dictionary myterpenes"
-				+ " --directory=target/dictionary/create"
-				+ " --inputname miniterpenes"
-				+ " create"
-				+ " --wikilinks wikidata wikipedia"
-				+ " --terms thymol "
-				+ " menthol borneol"
-				+ " junkolol "
-				+ " --informat list"
-				+ " --outformats xml"		
-				;
-		AbstractAMIDictTool dictionaryTool = AMIDict.execute(DictionaryCreationTool.class, cmd);
-	}
-```
 
 ## picocli help
 
@@ -199,11 +111,150 @@ TBD
       --wptype=<wptype>     type of input (HTML , mediawiki)
 ```
 
-## SPARQL queries:
+## context
+
+see [[amidict]] for relation to `amidict` and general commands.
+
+Also developed in parallel with Java Tests in `org.contentmine.ami.dictionary` , see 
+https://github.com/petermr/ami3/blob/master/src/test/java/org/contentmine/ami/tools/AMIDictionaryTest.java
+
+## help
+`amidict create --help`
+
+## command
+
+```
+amidict <input and output> create <options>
+```
+
+## input and output options
+The most important are:
+### `--dictionary` . 
+This is the name of the dictionary and occurs in its title attribute and filename.
+
+e.g.
+```
+--dictionary drug
+```
+creates or reads a dictionary file `drug.xml` which starts:
+```
+<?xml version="1.0" encoding="UTF-8"?> 
+  <dictionary title="drug" ...
+```
+If the filename is changed then an error will be thrown. Note that names must start with a letter and not contain spaces, or non-alphanumeric characters `[a-z0-9_]` are allowed. 
+
+
+
+## create from terms 
+### in Java test
+
+```	public void testCreateFromList() {
+		String cmd = " "
+				+ " -vvvv"                                     // debug output
+				+ " --dictionary myterpenes"                   // name of dictionary
+				+ " --directory=target/dictionary/create"      // where to put dictionary
+				+ " --inputname miniterpenes"                  // ??? is this needed?
+				+ " create"                                    // subcommand
+				+ " --wikilinks wikidata wikipedia"            // create linked to both Wikipedia and Wikidata (IDs)
+				+ " --terms thymol menthol borneol junkolol "  // list of terms to include in dictionary
+				+ " --informat list"                           // format of input
+				+ " --outformats xml"		               // format of dictionary
+				;
+		AbstractAMIDictTool dictionaryTool = AMIDict.execute(DictionaryCreationTool.class, cmd);
+	}
+
+```
+### on commandline
+```
+amidict  --dictionary myterpenes  --directory=target/dictionary/create  --inputname miniterpenes \
+    create \
+      --informat list --terms thymol menthol borneol junkolol --wikilinks wikidata wikipedia --outformats xml
+```
+      
+
+### Java test
+
+`org.contentmine.ami.tools.AMIDictionaryTest.testCreateWikipedia()`
+
+```
+	public void testCreateWikipedia() {
+		String cmd = " "
+				+ " -vvvv"
+				+ " --dictionary myterpenes"
+				+ " --directory=target/dictionary/create"
+				+ " --inputname miniterpenes"
+				+ " create"
+				+ " --wikilinks wikidata wikipedia"
+				+ " --terms thymol "
+				+ " menthol borneol"
+				+ " junkolol "
+				+ " --informat list"
+				+ " --outformats xml"		
+				;
+		AbstractAMIDictTool dictionaryTool = AMIDict.execute(DictionaryCreationTool.class, cmd);
+	}
+```
+
+
+## create from Wikidata SPARQL queries:
+
+Typical query:
+```
+SELECT ?wikidata ?wikidataLabel ?wikidataAltLabel ?wikidataDescription ?wikipedia WHERE {
+    ?wikidata wdt:P31 wd:Q12136 .
+	SERVICE wikibase:label {
+		bd:serviceParam wikibase:language "en"
+	}
+	OPTIONAL {
+		?wikipedia schema:about ?wikidata .
+		?wikipedia schema:inLanguage "en" . 
+		?wikipedia schema:isPartOf <https://en.wikipedia.org/> .
+	} 
+}
+LIMIT 4
+```
+This submits the triple:
+```
+    ?wikidata wdt:P31 wd:Q12136 .
+```
+read as ```
+all items with property p31 ('instance of') q12136 ('disease')
+```
+(You can replay this interactively with
+https://query.wikidata.org/#%0ASELECT%20%3Fitem%20%3FitemLabel%20%3FitemAltLabel%20%3FitemDescription%20%3Fwikipedia%20%0AWHERE%20%0A%7B%0A%20%20%3Fitem%20wdt%3AP31%20wd%3AQ12136%20.%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%0A%20%20%20%20%20%20OPTIONAL%20%7B%0A%20%20%20%20%20%20%3Fwikipedia%20schema%3Aabout%20%3Fitem%20.%0A%20%20%20%20%20%20%3Fwikipedia%20schema%3AinLanguage%20%22en%22%20.%0A%20%20%20%20%20%20%3Fwikipedia%20schema%3AisPartOf%20%3Chttps%3A%2F%2Fen.wikipedia.org%2F%3E%20.%0A%0A%20%20%20%20%7D%0A%0A%7D%0ALIMIT%204
+
+which brings up the GUI with the query).
+
+#### SELECT
+This prints or downloads the values of the selected terms, as a table.
+You can select any free variable (`?foo`) and also its `Label`, `Description`, or `AltLabel` if you use the `SERVICE`
+
+#### SERVICE
+The labels (human-readable text) are NOT properties or items and must be added with the magic:
+```
+	SERVICE wikibase:label {
+		bd:serviceParam wikibase:language "en"
+	}
+```
+You can add other languages to this and are doing so. SERVICE creates `?wikidataLabel`, `?wikidataDescription` and `?wikidataAltLabel` for `?wikidata`, etc.
+
+### OPTIONAL 
+This is used when an item MIGHT be present (e.g. not all Wikidata items have corresponding Wikipedia pages.
+
+```
+	OPTIONAL {
+		?wikipedia schema:about ?wikidata .
+		?wikipedia schema:inLanguage "en" . 
+		?wikipedia schema:isPartOf <https://en.wikipedia.org/> .
+	} 
+``` 
+This rather convoluted query is because Wikipedia pages do not have QNumbers (probably because they are language-dependent). Read as:
+Find items which are "about" the item `?wikidata` (probably by containment), in English, and which are part of (English) Wikipedia. (Yes, I copied it).
+
 
 ### SPARQL results
 The sparql endpoint creates an XML output (`sparql`, unfortunately without the suffix). A typical result is a table-like file.
-The `variable` names are those submitted by the query-er and are uncontrolled. They are needed for translation to `amiNames`. The "rows" contain named "cells" which have wikidata dataTypes ('literal` = string, `uri`, dates and numbers and maybe more). Cells can sometimes be missing. 
+The `variable` names are those submitted by the query-er and are uncontrolled. They are needed for translation to `amiNames`. The "rows" contain named "cells" which have wikidata dataTypes ('literal` = string, `uri`, dates and numbers and maybe more). Cells can sometimes be missing.  These results are for a "country" query.
 ```
 <?xml version='1.0' encoding='UTF-8'?>
 <sparql xmlns='http://www.w3.org/2005/sparql-results#'>
@@ -271,4 +322,3 @@ wikidataURL="http://www.wikidata.org/entity/Q889"
 in the dictionary.
  
 
-### Wikidata queries
