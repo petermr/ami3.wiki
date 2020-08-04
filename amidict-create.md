@@ -100,24 +100,27 @@ amidict  --dictionary myterpenes  --directory=target/dictionary/create  --inputn
 
 ## picocli help
 
-2020-07-10
+2020-08-01
 
 ```
 amidict create --help
 Usage: amidict create [-hV] [--query[=query]] [--directory=<directory>]
                       [-i=FILE] [--informat=input format] [--linkcol=<linkCol>]
-                      [-n=PATH] [--termcol=<termCol>] [--termfile=<termfile>]
-                      [--testString=<testString>] [--wptype=<wptype>]
+                      [--sparqlquery=<sparqlQueryFile>] [--termcol=<termCol>]
+                      [--termfile=<termfile>] [--testString=<testString>]
+                      [--wptype=<wptype>] [--sparqlmap=<String=String>[,
+                      <String=String>...]]... [--synonyms=<synonymList>]...
                       [--wikilinks[=<wikiLinks>[,<wikiLinks>...]...]]...
-                      [--namecol=<nameCol>...] [-d=<dictionaryList>...]...
-                      [--datacols=datacol[,datacol...]...]...
-                      [--hrefcols=hrefcol[,hrefcol...]...]... [-L=PATH...]...
-                      [--outformats=output format[,output format...]...]...
+                      [--namecol=<nameCol>...] [-d=<dictionaryList>[,
+                      <dictionaryList>...]...]... [--datacols=datacol[,
+                      datacol...]...]... [--hrefcols=hrefcol[,
+                      hrefcol...]...]... [-L=PATH...]... [--outformats=output 
+                      format[,output format...]...]...
                       [--template=<templateNames>...]... [--terms=<terms>[,
                       <terms>...]...]...
 creates dictionaries from text, Wikimedia, etc..
 TBD
-  -d, --dictionary=<dictionaryList>...
+  -d, --dictionary=<dictionaryList>[,<dictionaryList>...]...
                             input or output dictionary name/s. for 'create'
                               must be singular; when 'display' or 'translate',
                               any number. Names should be lowercase, unique.
@@ -144,29 +147,36 @@ TBD
   -i, --input=FILE          Input filename (no defaults)
       --informat=input format
                             input format (csv, list, mediawikitemplate,
-                              wikisparqlxml, wikicategory, wikipage, wikitable,
-                              wikitemplate)
+                              wikisparqlcsv, wikisparqlxml, wikicategory,
+                              wikipage, wikitable, wikitemplate)
   -L, --inputnamelist=PATH...
                             List of inputnames; will iterate over them,
                               essentially compressing multiple commands into
                               one. Experimental.
       --linkcol=<linkCol>   column to extract link to internal pages. main use
                               Wikipedia. Defaults to the 'name' column
-  -n, --inputname=PATH      User's basename for inputfiles (e.g.
-                              foo/bar/<basename>.png) or directories. By
-                              default this is often computed by AMI. However
-                              some files will have variable names (e.g. output
-                              of AMIImage) or from foreign sources or
-                              applications
       --namecol=<nameCol>...
                             column(s) to extract name; use exact case (e.g.
                               Common name)
       --outformats=output format[,output format...]...
-                            output format (xml, html, json)
+                            output format (xml, html, json); default XML
       --query[=query]       generate query for cut and paste into EPMC or
                               similar. value sets size of chunks (too large
                               crashes EPMC). If missing, no query generated.Not
                               very useful.
+      --sparqlmap=<String=String>[,<String=String>...]
+                            maps wikidata/SPARQL name onto AMIDict names.
+                              builtin names = term, name, wikidata, wikipedia,
+                              description, wikidata names are p_* (properties)
+                              and q_* (items), other names are _* , everything
+                              else is an error.Mandatory for wikisparql inputs
+      --sparqlquery=<sparqlQueryFile>
+                            File with wikidata query
+      --synonyms=<synonymList>
+                            synonyms retrived from source. Syntax depends on
+                              source type.for `sparql` `AltLabels` this is a
+                              single String with comma-separated synonyms (and
+                              maybe extraneous commas)
       --template=<templateNames>...
                             names of Wikipedia Templates, e.g.
                               Viral_systemic_diseases (note underscores not
@@ -179,7 +189,7 @@ TBD
                               creates basename=terpenes
       --terms=<terms>[,<terms>...]...
                             list of terms (entries), space-separated. Requires
-                              `inputname`
+                              `inputname` or `dictionary`
       --testString=<testString>
                             String input for debugging; semantics depend on task
   -V, --version             Print version information and exit.
@@ -188,3 +198,54 @@ TBD
                               of same name.
       --wptype=<wptype>     type of input (HTML , mediawiki)
 ```
+
+## SPARQL queries:
+
+### SPARQL results
+The sparql endpoint creates an XML output (`sparql`, unfortunately without the suffix). A typical result is a table-like file.
+The `variable` names are those submitted by the query-er and are uncontrolled. They are needed for translation to `amiNames`. The "rows" contain named "cells" which have wikidata dataTypes ('literal` = string, `uri`, dates and numbers and maybe more). Cells can sometimes be missing. 
+```
+<?xml version='1.0' encoding='UTF-8'?>
+<sparql xmlns='http://www.w3.org/2005/sparql-results#'>
+	<head>
+		<variable name='wikidata'/>
+		<variable name='wikidataLabel'/>
+		<variable name='_iso3166'/>
+		<variable name='wikipedia'/>
+		<variable name='alt'/>
+		<variable name='synonym'/>
+		<variable name='wikidataDescription'/>
+		<variable name='term'/>
+	</head>
+	<results>
+		<result>
+			<binding name='wikidata'>
+				<uri>http://www.wikidata.org/entity/Q889</uri>
+			</binding>
+			<binding name='wikipedia'>
+				<uri>https://en.wikipedia.org/wiki/Afghanistan</uri>
+			</binding>
+			<binding name='wikidataLabel'>
+				<literal xml:lang='en'>Afghanistan</literal>
+			</binding>
+			<binding name='wikidataDescription'>
+				<literal xml:lang='en'>sovereign state situated at the confluence of Western, Central, and South Asia</literal>
+			</binding>
+			<binding name='synonym'>
+				<literal xml:lang='en'>AFG, af, Islamic Republic of Afghanistan</literal>
+			</binding>
+			<binding name='_iso3166'>
+				<literal>AF</literal>
+			</binding>
+			<binding name='alt'>
+				<literal xml:lang='en'>AFG, af, 🇦🇫, Islamic Republic of Afghanistan</literal>
+			</binding>
+			<binding name='term'>
+				<literal xml:lang='en'>Afghanistan</literal>
+			</binding>
+		</result>
+...
+        </results>
+</sparql>
+
+### 
