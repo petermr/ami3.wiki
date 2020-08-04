@@ -247,5 +247,28 @@ The `variable` names are those submitted by the query-er and are uncontrolled. T
 ...
         </results>
 </sparql>
+```
+### processing `sparql` results
+The `variable` names in the `result`s are user-defined and arbitrary. They need to be mapped to allowed `amidict` names. , e.g. in `opicocli` syntax:
+```
+        wikidataURL=wikidata,
+	wikipediaURL=wikipedia,
+	description=wikidataDescription,
+	wikidataAltLabel=wikidataAltLabel,
+	term=wikidataLabel,
+	name=wikidataLabel
+``` 
+Thus the value of 
+```
+    <binding name='wikidata'>
+        <uri>http://www.wikidata.org/entity/Q889</uri>
+    </binding>
+```
+is transferred to `wikidataURL` or:
+```
+wikidataURL="http://www.wikidata.org/entity/Q889"
+```
+in the dictionary.
+ 
 
-### 
+### Wikidata queries
