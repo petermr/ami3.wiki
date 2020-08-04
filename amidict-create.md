@@ -121,6 +121,17 @@ https://github.com/petermr/ami3/blob/master/src/test/java/org/contentmine/ami/to
 ## help
 `amidict create --help`
 
+### Test data
+
+see https://github.com/petermr/ami3/tree/master/src/test/resources/org/contentmine/ami/dictionary
+for examples of files used as input and expected output.
+
+### Test code
+Most of the examples are in:
+https://github.com/petermr/ami3/blob/master/src/test/java/org/contentmine/ami/dictionary/AMIDictCreateTest.java
+The command is usually spread over several lines and would need re-joining manually if you copy it for a test. It also needs `amidict` at the start.
+
+
 ## command
 
 ```
@@ -129,6 +140,7 @@ amidict <input and output> create <options>
 
 ## input and output options
 The most important are:
+
 ### `--dictionary` . 
 This is the name of the dictionary and occurs in its title attribute and filename.
 
@@ -176,6 +188,8 @@ amidict  --dictionary myterpenes  --directory=target/dictionary/create  --inputn
 
 `org.contentmine.ami.tools.AMIDictionaryTest.testCreateWikipedia()`
 
+This adds links to wikipedia and Wikidata, but we are probably doing it better with SPARQL.
+
 ```
 	public void testCreateWikipedia() {
 		String cmd = " "
@@ -197,6 +211,7 @@ amidict  --dictionary myterpenes  --directory=target/dictionary/create  --inputn
 
 
 ## create from Wikidata SPARQL queries:
+This is increasingly the preferred method for items likely to have Wikidata entries.
 
 Typical query:
 ```
@@ -238,7 +253,7 @@ The labels (human-readable text) are NOT properties or items and must be added w
 ```
 You can add other languages to this and are doing so. SERVICE creates `?wikidataLabel`, `?wikidataDescription` and `?wikidataAltLabel` for `?wikidata`, etc.
 
-### OPTIONAL 
+#### OPTIONAL 
 This is used when an item MIGHT be present (e.g. not all Wikidata items have corresponding Wikipedia pages.
 
 ```
@@ -251,6 +266,8 @@ This is used when an item MIGHT be present (e.g. not all Wikidata items have cor
 This rather convoluted query is because Wikipedia pages do not have QNumbers (probably because they are language-dependent). Read as:
 Find items which are "about" the item `?wikidata` (probably by containment), in English, and which are part of (English) Wikipedia. (Yes, I copied it).
 
+#### LIMIT
+Only output a subsection  of the results (useful for debugging).
 
 ### SPARQL results
 The sparql endpoint creates an XML output (`sparql`, unfortunately without the suffix). A typical result is a table-like file.
@@ -321,4 +338,11 @@ wikidataURL="http://www.wikidata.org/entity/Q889"
 ```
 in the dictionary.
  
+### `amidict create ` options.
+
+#### download XML manually from Wikidata endpoint
+The SPARQL can be run manually in the Wikidata query service GUI and the "Link" button (Right) gives "SPARQL endpoint" which can download the results (to file `sparql` in your download folder). A bit messy - practice it. This can be re-input into `amidict` to create the dictionary, `--sparqlmap` will be required.
+
+
+These can be integrated into a 
 
