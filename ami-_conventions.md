@@ -67,3 +67,19 @@ When the syntax is "regex" then the pattern component is a regular expression as
 For both the glob and regex syntaxes, the matching details, such as whether the matching is case sensitive, are 
 implementation-dependent and therefore not specified.
 
+### examples that work
+* /ami3/src/test/resources/org/contentmine/ami/oil5
+```
+    ** => 880    
+    **/sections/** => 696
+    **/s*s/** => 701
+    **/PMC439*/** => 123
+    **/PMC4?9*/** => 123
+    **/PMC????9*/** => 183
+    **/PM*/**/*.xml => 686
+    **/PM*/**/*.{html,xml} => 755
+    **/PM*[4-6]*/** => 873    
+    **/sections/**/*_t*/** => 26
+
+
+```
