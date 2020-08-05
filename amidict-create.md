@@ -209,6 +209,9 @@ This adds links to wikipedia and Wikidata, but we are probably doing it better w
 	}
 ```
 
+<hr/>
+This section current dictionary building
+<hr/>
 
 ## create from Wikidata SPARQL queries:
 This is increasingly the preferred method for items likely to have Wikidata entries.
@@ -269,6 +272,10 @@ Find items which are "about" the item `?wikidata` (probably by containment), in 
 #### LIMIT
 Only output a subsection  of the results (useful for debugging).
 
+<hr/>
+Earlier sparql method. Only use if you cannot run sparql queries from `amidict`
+<hr/>
+
 ### SPARQL results
 The sparql endpoint creates an XML output (`sparql`, unfortunately without the suffix). A typical result is a table-like file.
 The `variable` names are those submitted by the query-er and are uncontrolled. They are needed for translation to `amiNames`. The "rows" contain named "cells" which have wikidata dataTypes ('literal` = string, `uri`, dates and numbers and maybe more). Cells can sometimes be missing.  These results are for a "country" query.
@@ -317,7 +324,7 @@ The `variable` names are those submitted by the query-er and are uncontrolled. T
 </sparql>
 ```
 ### processing `sparql` results
-The `variable` names in the `result`s are user-defined and arbitrary. They need to be mapped to allowed `amidict` names. , e.g. in `opicocli` syntax:
+The `variable` names in the `result`s are user-defined and arbitrary. They need to be mapped to allowed `amidict` names. , e.g. in `picocli` syntax:
 ```
         wikidataURL=wikidata,
 	wikipediaURL=wikipedia,
