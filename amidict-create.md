@@ -210,15 +210,23 @@ This adds links to wikipedia and Wikidata, but we are probably doing it better w
 ```
 
 <hr/>
-This section current dictionary building
+*This section describes current dictionary building* 2020-08-05
 <hr/>
 
 ## create from Wikidata SPARQL queries:
 This is increasingly the preferred method for items likely to have Wikidata entries.
+* *Create your query interactively* on https://query.wikidata./org until you are happy with it. It will normally start with `SELECT` and have balanced `{...}`. The sparql variable names do not have to match `amidict` dictionary attributes names. Your query will normally have at least 5 variable names - see below. Always test with English ("en") first.
+* *cut and paste* into a local file (e.g. `disease.sparql`)
+* *create a mapping* (`--sparqlmap`) of the `amidict` keys to the wikidata-sparql variable names. (see below)
+* *add `--sparqlquery` and `--sparqlmap`* to the `amidict create` options
+* *run*. Note that this will run a the query remotely and download results into `<directory>/<dictionary>.xml` . If you have poor connections this may be slow. The query itself should be as quick as in the Wikidata query service GUI.
+* *report problems on your wiki*. Try to capture all relevant messages.
 
-Typical query:
+### Typical query:
+
 ```
-SELECT ?wikidata ?wikidataLabel ?wikidataAltLabel ?wikidataDescription ?wikipedia WHERE {
+
+SELECT ?wikidataURL ?wikidataLabel ?wikidataAltLabel ?wikidataDescription ?wikipediaURL WHERE {
     ?wikidata wdt:P31 wd:Q12136 .
 	SERVICE wikibase:label {
 		bd:serviceParam wikibase:language "en"
@@ -231,13 +239,16 @@ SELECT ?wikidata ?wikidataLabel ?wikidataAltLabel ?wikidataDescription ?wikipedi
 }
 LIMIT 4
 ```
+
 This submits the triple:
+
 ```
     ?wikidata wdt:P31 wd:Q12136 .
 ```
-read as ```
-all items with property p31 ('instance of') q12136 ('disease')
-```
+
+read as 
+"all items with property p31 ('instance of') q12136 ('disease')"
+
 (You can replay this interactively with
 https://query.wikidata.org/#%0ASELECT%20%3Fitem%20%3FitemLabel%20%3FitemAltLabel%20%3FitemDescription%20%3Fwikipedia%20%0AWHERE%20%0A%7B%0A%20%20%3Fitem%20wdt%3AP31%20wd%3AQ12136%20.%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%0A%20%20%20%20%20%20OPTIONAL%20%7B%0A%20%20%20%20%20%20%3Fwikipedia%20schema%3Aabout%20%3Fitem%20.%0A%20%20%20%20%20%20%3Fwikipedia%20schema%3AinLanguage%20%22en%22%20.%0A%20%20%20%20%20%20%3Fwikipedia%20schema%3AisPartOf%20%3Chttps%3A%2F%2Fen.wikipedia.org%2F%3E%20.%0A%0A%20%20%20%20%7D%0A%0A%7D%0ALIMIT%204
 
@@ -270,15 +281,17 @@ This rather convoluted query is because Wikipedia pages do not have QNumbers (pr
 Find items which are "about" the item `?wikidata` (probably by containment), in English, and which are part of (English) Wikipedia. (Yes, I copied it).
 
 #### LIMIT
-Only output a subsection  of the results (useful for debugging).
+Only output a subsection  of the results (useful for debugging).  May not reduce query processing time.
+
 
 <hr/>
-Earlier sparql method. Only use if you cannot run sparql queries from `amidict`
+*Earlier sparql method. Only use if you cannot run sparql queries from `amidict`*
 <hr/>
 
 ### SPARQL results
 The sparql endpoint creates an XML output (`sparql`, unfortunately without the suffix). A typical result is a table-like file.
 The `variable` names are those submitted by the query-er and are uncontrolled. They are needed for translation to `amiNames`. The "rows" contain named "cells" which have wikidata dataTypes ('literal` = string, `uri`, dates and numbers and maybe more). Cells can sometimes be missing.  These results are for a "country" query.
+
 ```
 <?xml version='1.0' encoding='UTF-8'?>
 <sparql xmlns='http://www.w3.org/2005/sparql-results#'>
@@ -323,8 +336,16 @@ The `variable` names are those submitted by the query-er and are uncontrolled. T
         </results>
 </sparql>
 ```
+
+#### queries
+https://www.wikidata.org/w/index.php?title=Wikidata:SPARQL_query_service/queries/examples/maintenance&action=history
+may be useful
+
 ### processing `sparql` results
+* This will change sporadically*.
+
 The `variable` names in the `result`s are user-defined and arbitrary. They need to be mapped to allowed `amidict` names. , e.g. in `picocli` syntax:
+
 ```
         wikidataURL=wikidata,
 	wikipediaURL=wikipedia,
@@ -333,18 +354,31 @@ The `variable` names in the `result`s are user-defined and arbitrary. They need 
 	term=wikidataLabel,
 	name=wikidataLabel
 ``` 
+
 Thus the value of 
+
 ```
     <binding name='wikidata'>
         <uri>http://www.wikidata.org/entity/Q889</uri>
     </binding>
 ```
+
 is transferred to `wikidataURL` or:
+
 ```
 wikidataURL="http://www.wikidata.org/entity/Q889"
 ```
+
 in the dictionary.
+
+### transformations
+
+
+
  
+<hr/>
+*This is an older messier method*
+<hr/>
 ### `amidict create ` options.
 
 #### download XML manually from Wikidata endpoint
