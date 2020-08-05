@@ -342,7 +342,7 @@ https://www.wikidata.org/w/index.php?title=Wikidata:SPARQL_query_service/queries
 may be useful
 
 ### processing `sparql` results
-* This will change sporadically*.
+*This will change sporadically*.
 
 The `variable` names in the `result`s are user-defined and arbitrary. They need to be mapped to allowed `amidict` names. , e.g. in `picocli` syntax:
 
@@ -373,7 +373,14 @@ in the dictionary.
 
 ### transformations
 
+We may need to do processing on some of the strings. We cannot retrieve the Wikidata QID directly.
 
+```
+--transformName wikidataID:wikidataURL.EXTRACT(.*/(.*)) 
+```
+will extract just the last field of the URL as the QID. 
+
+NOT YET Implemented 2020-08-05. Likely to change.
 
  
 <hr/>
@@ -385,5 +392,4 @@ in the dictionary.
 The SPARQL can be run manually in the Wikidata query service GUI and the "Link" button (Right) gives "SPARQL endpoint" which can download the results (to file `sparql` in your download folder). A bit messy - practice it. This can be re-input into `amidict` to create the dictionary, `--sparqlmap` will be required.
 
 
-These can be integrated into a 
 
