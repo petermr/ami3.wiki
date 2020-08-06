@@ -109,6 +109,7 @@ Commands:
   display    Displays AMI dictionaries. (Under Development)
   search     searches within dictionaries
   translate  translates dictionaries between formats
+```
 
 ## schema
 There is no formal schema for the dictionary yet. The current syntax is exemplified by:
