@@ -109,3 +109,63 @@ Commands:
   display    Displays AMI dictionaries. (Under Development)
   search     searches within dictionaries
   translate  translates dictionaries between formats
+
+## schema
+There is no formal schema for the dictionary yet. The current syntax is exemplified by:
+```
+<dictionary title="disease4">
+<desc>Created by SPARQL</desc>
+<entry description="injury caused by a bite from a snake" name="snakebite" term="snakebite" wikidataAltLabel="snake bite, snake bites, snake envenomation, snake envenoming" wikidataURL="http://www.wikidata.org/entity/Q68854" wikipediaURL="https://en.wikipedia.org/wiki/Snakebite" wikidataID="Q68854">
+<synonym>snake bite</synonym>
+<synonym>snake bites</synonym>
+<synonym>snake envenomation</synonym>
+<synonym>snake envenoming</synonym>
+</entry>
+...
+</dictionary>
+```
+### dictionary
+The root element. 
+#### attributes 
+* `@title`
+The title MUST match the root of the filename (e.g. this would be in `disease4.xml` . Titles/roots MUST be lowercase alphanumeric. We are working on the best approach to namespacing. (In the past we suggested `med.disease4`, etc. but not sure how this maps onto directories.
+* `xml:lang`
+#### child elements
+* `desc` (0..*) but we may mandate certain types in the future
+* `entry` (1..*)
+
+### desc
+Description of the dictionary. 
+#### attributes
+* `@date` date of creation/update. ISO8601 format (yyyy-mm-dd)
+* `@author` author of this field
+* `@type` type of field
+* `xml:lang`
+
+#### child elements
+none
+
+### entry
+A term record.
+#### attributes
+* `term` MANDATORY. The term. The lead word or phrase describing the concept. This is case insensitive.
+* `name` The name of the term. This is often identical to the term, but may be a longer phrase (e.g. a legal name) which is more formal but less useful for searching.
+* `description` English language description of the term (e.g. from Wikidata description)
+* `wikidataAltLabel` a series of concatenated synonyms from Wikidata
+* `wikidataID` the "P" or "Q" identifier in Wikidata. MANDATORY if Wikidata is the primary source.
+* `wikidataURL` the URI in Wikidata. This is generally the URL at which Wikidata can be browsed (URI==URL). 
+* `wikipediaURL` the URL of the English language Wikipedia page linked from Wikidata.
+* `@date` date of creation/update. ISO8601 format (yyyy-mm-dd)
+* `@author` author of this field
+
+Languages
+* `term.<lang>` The term in language `<lang>`, e.g. `term.hi` 
+* `name.<lang>` The name of the term in language `<lang>`, e.g. `name.hi` 
+* `description.<lang>` The name of the term in language `<lang>`, e.g. `name.hi` 
+* `wikidataAltLabel.<lang>` The name of the term in language `<lang>`, e.g. `name.hi` 
+
+(These may be better as children)
+
+#### child elements
+* `synonym` (0..*)
+
