@@ -127,3 +127,7 @@ amidict -vv --dictionary <mydictionary> --directory=<myOutputDir> --input=<myinp
 	term=DiseaseLabel,name=DiseaseLabel,_icd10=ICDCode\
 	 --synonyms=DiseaseAltLabel
 ```
+
+## complex Queries
+### organisms including viruses
+Roderic Page: https://iphylo.blogspot.com/2017/01/displaying-taxonomic-classifications.html
