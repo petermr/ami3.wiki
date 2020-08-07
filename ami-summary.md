@@ -198,7 +198,7 @@ pm286macbook:battery10 pm286$
 ### code 
 in https://github.com/petermr/ami3/blob/master/src/test/java/org/contentmine/ami/tools/AMISummaryTest.java
 
-### illustrative example
+### illustrative example - flattening
 based on extracting `methods` subtrees
 ```
 	@Test
@@ -246,7 +246,7 @@ Generally we split at divs so there are only `<title>` and `<p>` content. `<p>` 
 
 `methods` is generic (and may include "materials and methods" and other related concepts. But the lower titles are unlikely to be general and probably not even consistent within the discipline (electrochemistry). So here we simply ignore them and look for any content under `methods`.
 
-### globbing
+### globbing and flattening
 ```
  --glob **/PMC*/sections/*_body/*_methods/**/*_p.xml
 ```
@@ -277,6 +277,24 @@ target/summarizeProject/_summary/sections/body/methods/
 ```
 (These have lost the knowledge of where they came from, but I'll deal with that soon). They contain XML tags which will probably need to be removed before doing textual analysis.
 
+### illustrative example - tree preservation
+Not Yet Implemented
+	@Test
+	public void summarizeResults() {
+		String root = "methods";
+		String project = "summarizeProject/";
+		File targetDir = new File("target/"+project);
+		CMineTestFixtures.cleanAndCopyDir(TEST_BATTERY10, targetDir);
+		String cmd = "-vvv"
+				+ " -p "+targetDir
+				+ " --output " + "/sections/body/"+root
+				+ " summary "
+				+ " --glob **/PMC*/sections/*_body/*_methods/**/*_p.xml"
+			;
+		AMI.execute(cmd);
+		AbstractAMITest.compareDirectories(targetDir, expectedDir);
+	}
+```
 
 
  
