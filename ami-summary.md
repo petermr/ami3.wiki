@@ -246,6 +246,40 @@ Generally we split at divs so there are only `<title>` and `<p>` content. `<p>` 
 
 `methods` is generic (and may include "materials and methods" and other related concepts. But the lower titles are unlikely to be general and probably not even consistent within the discipline (electrochemistry). So here we simply ignore them and look for any content under `methods`.
 
+### globbing
+```
+ --glob **/PMC*/sections/*_body/*_methods/**/*_p.xml
+```
+The glob is **relative** to the CProject. It works by traversing the whole of the tree under `targetDir` and matching the files against the glob - which is a *filter* rather than a template. At each file or directory the globber asks if the file matches. Because it doesn't know the context, we need the leading `**` ("match any"). Note: this cannot go outside the `CProject` so is "safe", but don't choose a CProject of "/" (anymore than `rm -rf /` which I and many have done :-)). 
+
+The levels of the glob mean:
+* `**` ancestors up to the disk root.
+* `PMC*` all files somewhere under `cProject` that start with `PMC` . Avoids accessing other toplevel. This works with EPMC but is not optimal - we may change this later
+* `sections` . A child directory of every `PMC` that is exactly named `sections`.
+* `*_body` any child directory of `sections` that ends with `_body` (there's only normally one)
+* `*_methods` any child directory of any `*_body` directory. Normally only 1.
+* `**` any number of directories or none. There are no conventions or names or number of levels so we have to do this.
+* `*_p.xml` any leaf node with the name ending in `_p.xml`
+
+This will retrieve just the leafnodes and "flatten" the subtree. Because there may be many files named `1_p.xml` we prepend another counter.
+The result is a directory containing 27 files:
+```
+target/summarizeProject/_summary/sections/body/methods/
+├── 10_3_p.xml
+├── 11_1_p.xml
+├── 12_2_p.xml
+...
+├── 25_1_p.xml
+├── 26_2_p.xml
+├── 27_1_p.xml
+...
+└── 9_1_p.xml 
+```
+(These have lost the knowledge of where they came from, but I'll deal with that soon). They contain XML tags which will probably need to be removed before doing textual analysis.
+
+
+
+ 
 
 
 
