@@ -97,7 +97,7 @@ PMC3893646/
 ├── search.funders.count.xml
 ├── search.funders.snippets.xml
 ├── sections
-===................................ bibliography
+===................................ bibliography (the directory names are controlled) 
 │   ├── 0_front
 │   │   ├── 0_journal-meta
 │   │   │   ├── 0_journal-id.xml
