@@ -33,7 +33,10 @@ Options
 ```
 
 ## examples
-Typical ami CTree below (in `src/test/resources/ami/battery10`). It is "snipped" (`===` into separate chunks, all of which could be `summary`-ized.
+
+### example CTree
+
+Typical ami CTree below (in `src/test/resources/ami/battery10`) which has many subtrees created by `ami` commands. It is "snipped" `===` into separate chunks, all of which could be `summary`-ized. `ami` iterates over many `CTree`s , each of which is different in details of hierarchy, numbering, content. Note that the leading digits (`1_body` are to keep the order of the sections as otherwise they may be scrambled by directory listing.
 
 ```
 PMC3893646/
@@ -192,6 +195,57 @@ PMC3893646/
 67 directories, 237 files
 pm286macbook:battery10 pm286$ 
 ```
+### code 
+in https://github.com/petermr/ami3/blob/master/src/test/java/org/contentmine/ami/tools/AMISummaryTest.java
+
+### illustrative example
+based on extracting `methods` subtrees
+```
+	@Test
+	public void summarizeMethods() {
+		String root = "methods";
+		String project = "summarizeProject/";
+		File targetDir = new File("target/"+project);
+		CMineTestFixtures.cleanAndCopyDir(TEST_BATTERY10, targetDir);
+		String cmd = "-vvv"
+				+ " -p "+targetDir
+				+ " --output " + "/sections/body/"+root
+				+ " summary "
+				+ " --glob **/PMC*/sections/*_body/*_methods/**/*_p.xml"
+			;
+		AMI.execute(cmd);
+		AbstractAMITest.compareDirectories(targetDir, expectedDir);
+	}
+```
+On the commandline this is:
+```
+ami -p <targetDir> --output /sections/body/methods 
+summary
+ --glob **/PMC*/sections/*_body/*_methods/**/*_p.xml
+```
+
+This extracts from:
+```
+│   ├── 1_body
+│   │   ├── 0_p.xml
+...
+===................................ lower levels not consistently named
+│   │   ├── 5_methods
+│   │   │   ├── 0_title.xml
+│   │   │   ├── 1_material_and_synthesis
+│   │   │   │   ├── 0_title.xml
+│   │   │   │   └── 1_p.xml
+│   │   │   ├── 2_material_characterization
+│   │   │   │   ├── 0_title.xml
+│   │   │   │   └── 1_p.xml
+│   │   │   └── 3_electrochemical_measureme
+│   │   │       ├── 0_title.xml
+│   │   │       └── 1_p.xml
+```
+Generally we split at divs so there are only `<title>` and `<p>` content. `<p>` may contain any normal HTML (`<ul>`, `<span>`, various style/format). Tables are normally in `<float-group>`.
+
+`methods` is generic (and may include "materials and methods" and other related concepts. But the lower titles are unlikely to be general and probably not even consistent within the discipline (electrochemistry). So here we simply ignore them and look for any content under `methods`.
+
 
 
 
