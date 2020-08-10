@@ -57,10 +57,11 @@ Takes token stream (as List)
 		return transformedWords;
 ```
 
-#### Foo
+#### `List<String> transformWordStream(AMIWordsTool wordsTool, List<String> transformedWords)` new version
 
 #### `List<String> transformWordStream(AMIWordsTool wordsTool, List<String> transformedWords)` new version
-#### `List<String> transformWordStream(AMIWordsTool wordsTool, List<String> transformedWords)` new version
+#### 
+
 as above but controlled by `picocli` options.
 ```
 		if (wordsTool.isAbbreviation()) {
