@@ -1,7 +1,37 @@
 # AMI word analysis
 
-## WordCollectionFactory
+NOTE: this is a `picocli` subcommand but not fully integrated. It was developed from `AMIArgProcessor/WordArgProcessor`.
+It should be "relatively easy" to transfer to a Lucene pipeline under `ami word`.
+It is often run automatically in parallel to `ami search` which complicates debugging. There should be no coupling.
 
+## architecture
+
+### current stack (deepest first) 2020-08-10
+```
+WordCollectionFactory.transformWordStream(List<String>) line: 148	
+WordCollectionFactory.createWordList() line: 136	
+WordCollectionFactory.extractWords() line: 104	
+WordArgProcessor.extractWords() line: 168	
+<called from argProcessor or AMIWordsTool>
+```
+
+### WordArgProcessor
+`WordArgProcessor.extractWords()` runs:
+```
+		getOrCreateWordCollectionFactory();
+		wordCollectionFactory.extractWords();
+```
+### WordCollectionFactory
+`extractWords` essentially calls:
+#### createWordList
+The `rawWords` are extracted by `currentCTree.extractWords()` and fed into `transformWordStream(rawWords)`
+```
+			List<String> rawWords = currentCTree.extractWords();
+			wordList = (rawWords == null) ? null : transformWordStream(rawWords);
+			if (wordsTool != null && wordsTool.getVerbosityInt() >= 2) {
+				LOG.debug("wordsTool " + wordList.size());
+			}
+```
 ### `List<String> transformWordStream(List<String> transformedWords)` (old version)
 Takes token stream (as List) 
 ```
