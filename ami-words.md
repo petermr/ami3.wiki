@@ -22,8 +22,10 @@ WordArgProcessor.extractWords() line: 168
 		wordCollectionFactory.extractWords();
 ```
 ### WordCollectionFactory
+
 `extractWords` essentially calls:
-#### createWordList
+#### `List<String> createWordList()`
+
 The `rawWords` are extracted by `currentCTree.extractWords()` and fed into `transformWordStream(rawWords)`
 ```
 			List<String> rawWords = currentCTree.extractWords();
@@ -54,6 +56,7 @@ Takes token stream (as List)
 		}
 		return transformedWords;
 ```
+
 #### `List<String> transformWordStream(AMIWordsTool wordsTool, List<String> transformedWords)` new version
 as above but controlled by `picocli` options.
 ```
