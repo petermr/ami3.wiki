@@ -65,3 +65,50 @@ For developers
 <hr/>
 
 ### stack
+#### against dictionary (deepest first)
+
+```
+SearchSearcher(AMISearcher).searchWithDictionary(List<String>) line: 328	
+SearchSearcher.searchWordList() line: 49	
+SearchArgProcessor(AbstractSearchArgProcessor).runSearch() line: 94	
+SearchArgProcessor.runSearch(ArgumentOption) line: 64	
+```
+
+#### `searchWordList()`
+
+Note `createWordList()` is discussed in https://github.com/petermr/ami3/wiki/ami-words .
+
+```
+	public ResultsElement searchWordList() {
+// create wordList from document 
+		List<String> wordsToSearch = new WordCollectionFactory(
+                    (AbstractSearchArgProcessor)this.getArgProcessor()).createWordList();
+// search, includes phrases
+		ResultsElement resultsElement = searchWithDictionary(wordsToSearch);
+		return resultsElement;
+	}
+```
+#### `ResultsElement searchWithDictionary(List<String> strings)` 
+```
+	public ResultsElement searchWithDictionary(List<String> strings) {
+		LOG.debug("SEARCH with dictionary");
+		ResultsElement resultsElement = new ResultsElement();
+		if (strings != null) {
+			for (int pos = 0; pos < strings.size(); pos++) {
+				String firstword = strings.get(pos);
+				List<List<String>> trailingListList = dictionary.getTrailingWords(firstword);
+				if (trailingListList != null) {
+					int trailingOffset = canFitTrailing(trailingListList, strings, pos);
+					if (trailingOffset != -1) {
+						ResultElement resultElement = createResultElement(strings, pos, trailingOffset);
+						resultsElement.appendChild(resultElement);
+					}
+				}
+			}
+		}
+		return resultsElement;
+	}
+
+
+```
+
