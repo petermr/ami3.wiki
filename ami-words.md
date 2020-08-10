@@ -32,7 +32,7 @@ The `rawWords` are extracted by `currentCTree.extractWords()` and fed into `tran
 				LOG.debug("wordsTool " + wordList.size());
 			}
 ```
-### `List<String> transformWordStream(List<String> transformedWords)` (old version)
+#### `List<String> transformWordStream(List<String> transformedWords)` (old version)
 Takes token stream (as List) 
 ```
 		AMIArgProcessor wordArgProcessor = (AMIArgProcessor) amiArgProcessor;
@@ -54,7 +54,7 @@ Takes token stream (as List)
 		}
 		return transformedWords;
 ```
-### `List<String> transformWordStream(AMIWordsTool wordsTool, List<String> transformedWords)` new version
+#### `List<String> transformWordStream(AMIWordsTool wordsTool, List<String> transformedWords)` new version
 as above but controlled by `picocli` options.
 ```
 		if (wordsTool.isAbbreviation()) {
