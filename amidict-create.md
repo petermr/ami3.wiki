@@ -391,10 +391,10 @@ NOT YET Implemented 2020-08-05. Likely to change.
 #### download XML manually from Wikidata endpoint
 The SPARQL can be run manually in the Wikidata query service GUI and the "Link" button (Right) gives "SPARQL endpoint" which can download the results (to file `sparql` in your download folder). A bit messy - practice it. This can be re-input into `amidict` to create the dictionary, `--sparqlmap` will be required.
 
-## BUGZ
+## BUGS
 
-## BUGS
-### Dictionary name and filename confused 
+###  Dictionary name and filename confused 
+
 (Source: Priya)
 
 I have created a disease dictionary with 10 entries at https://github.com/petermr/openVirus/blob/master/dictionaries/diseases/issue/disease_icd.xml from the sparql input `disease_icd` using the syntax
