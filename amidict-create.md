@@ -392,4 +392,41 @@ NOT YET Implemented 2020-08-05. Likely to change.
 The SPARQL can be run manually in the Wikidata query service GUI and the "Link" button (Right) gives "SPARQL endpoint" which can download the results (to file `sparql` in your download folder). A bit messy - practice it. This can be re-input into `amidict` to create the dictionary, `--sparqlmap` will be required.
 
 
+## BUGS
+### Dictionary name and filename confused 
+(Source: Priya)
 
+I have created a disease dictionary with 10 entries at https://github.com/petermr/openVirus/blob/master/dictionaries/diseases/issue/disease_icd.xml from the sparql input `disease_icd` using the syntax
+
+(//Comments by PMR)
+```
+amidict -vv
+ --dictionary disease.        // the NAME of the dictionary
+ --directory dic              // the directory for output
+ --input disease_icd          // the name of the inout file (sparql results)
+create 
+ --informat wikisparqlxml     // the inout format
+ --sparqlmap                  // mapping from SPAQRL query to `amidict` syntax
+wikidataURL=wikidata,
+wikipediaURL=wikipedia,
+wikidataAltNames=wikidataAltLabel,
+name=wikidataLabel,
+term=wikidataLabel,
+Description=wikidataDescription,
+ICD-10_codes=ICD_10
+ --transformName wikidataID=EXTRACT(wikidataURL,.*/(.*)) // creation of new attribute in dictionary
+ --synonyms=wikidataAltLabel       // creation of synonyms
+```
+
+Here, though I used ```--dictionary disease```, the output file in dictionary has dictionary title `disease_icd` which was the input file's name.
+
+PMR: agree this is a problem
+
+Intended output would be
+`disease.xml` containing
+```
+<dictionary title="disease" ...>
+...
+</dictionary>
+
+#### Test
