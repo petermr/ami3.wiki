@@ -400,6 +400,7 @@ The SPARQL can be run manually in the Wikidata query service GUI and the "Link" 
 I have created a disease dictionary with 10 entries at https://github.com/petermr/openVirus/blob/master/dictionaries/diseases/issue/disease_icd.xml from the sparql input `disease_icd` using the syntax
 
 (//Comments by PMR)
+
 ```
 amidict -vv
  --dictionary disease.        // the NAME of the dictionary
@@ -430,4 +431,79 @@ Intended output would be
 ...
 </dictionary>
 
-#### Test
+#### analysis
+BUG: The dictionaryName was overwritten by the `--input`` later. This was corrected. Please retry.
+
+#### Test output
+This ran to completion.
+```
+Version: 
+
+Generic values (DictionaryCreationTool)
+================================
+--testString        : d      null
+--wikilinks         : d [Lorg.contentmine.ami.tools.AbstractAMIDictTool$WikiLink;@f1da57d
+--datacols          : d      null
+--hrefcols          : d      null
+--informat          : m wikisparqlxml
+--linkcol           : d      null
+--namecol           : d      null
+--outformats        : d [Lorg.contentmine.ami.tools.AbstractAMIDictTool$DictionaryFileFormat;@4007f65e
+--query             : d      null
+--sparqlmap         : m {wikidataURL=wikidata, wikipediaURL=wikipedia, wikidataAltNames=wikidataAltLabel, name=wikidataLabel, term=wikidataLabel, Description=wikidataDescription, ICD-10_codes=ICD_10}
+--sparqlquery       : d      null
+--synonyms          : m [wikidataAltLabel]
+--template          : d      null
+--termcol           : d      null
+--termfile          : d      null
+--terms             : d      null
+--transformName     : m {wikidataID=EXTRACT(wikidataURL,.*/(.*))}
+--wptype            : d      null
+--inputnamelist     : d      null
+--input             : d      null
+--help              : d     false
+--version           : d     false
+--dictionary        : d [disease]                   // PMR this should determine output names and the dictionary title
+--directory         : d target/dictionary/create
+
+Specific values (DictionaryCreationTool)
+================================
+dictionaryName: disease
+{wikidataLabel=[name, term], wikidataDescription=[Description], ICD_10=[ICD-10_codes], wikipedia=[wikipediaURL], wikidata=[wikidataURL], wikidataAltLabel=[wikidataAltNames]}
+WS>[Description, name, term, wikidataURL, ICD-10_codes, wikidataAltNames, wikipediaURL] // PMR input names need changing
+sparqlMap SHOULD contain key: description
+sparqlMap SHOULD contain key: wikidata                          // obsolete
+sparqlMap SHOULD contain key: wikipedia                         // obsolete
+unknown ami name: Description                                   // should be lowercase
+unknown ami name: ICD-10_codes                                  // should start with underscore
+unknown ami name: wikidataAltNames                              // ? use labels?
+unknown ami name: wikidataURL
+unknown ami name: wikipediaURL
+sparql names [wikidata, wikidataLabel, wikipedia, wikidataAltLabel, wikidataDescription, ICD_10]
+results 10
+dicc> cannot find binding: ICD_10
+dicc> cannot find binding: ICD_10
+dicc> cannot find binding: ICD_10
+dicc> cannot find binding: wikidataAltLabel
+dicc> cannot find binding: wikidataAltLabel
+dicc> cannot find binding: wikidataAltLabel
+dicc> cannot find binding: wikidataAltLabel
+dicc> cannot find binding: wikidataAltLabel
+dicc> cannot find binding: wikidataAltLabel
+dicc> cannot find binding: wikidataAltLabel
+dicc> cannot find binding: wikidataAltLabel
+dicc> cannot find binding: ICD_10
+FIX OUTPUT. // PMR ignore
+<entry Description="type of inflammatory bowel disease" name="Crohn's disease" term="Crohn's disease" wikidataAltNames="Crohn disease, Crohn, Crohn's disease of colon, Crohn's disease of colon (disorder), Crohn's disease of large bowel, Granulomatous Colitis, Pediatric Crohn's disease, regional colitis, regional enteritis, regional enteritis of small intestine with large intestine, regional enteritis of the large bowel, regional Ileitis, regional ileocolitis" wikidataURL="http://www.wikidata.org/entity/Q1472" wikipediaURL="https://en.wikipedia.org/wiki/Crohn%27s_disease" wikidataID="Q1472"><synonym>Crohn disease</synonym><synonym>Crohn</synonym><synonym>Crohn's disease of colon</synonym><synonym>Crohn's disease of colon (disorder)</synonym><synonym>Crohn's disease of large bowel</synonym><synonym>Granulomatous Colitis</synonym><synonym>Pediatric Crohn's disease</synonym><synonym>regional colitis</synonym><synonym>regional enteritis</synonym><synonym>regional enteritis of small intestine with large intestine</synonym><synonym>regional enteritis of the large bowel</synonym><synonym>regional Ileitis</synonym><synonym>regional ileocolitis</synonym></entry>
+<entry Description="inflammatory bowel disease that causes ulcers in the colon" name="ulcerative colitis" term="ulcerative colitis" wikidataAltNames="Ulcerative colitis, Ulcerative Colitis, Colitis Ulcerative, hemorrhagic colitis, Left-sided ulcerative colitis" wikidataURL="http://www.wikidata.org/entity/Q1477" wikipediaURL="https://en.wikipedia.org/wiki/Ulcerative_colitis" wikidataID="Q1477"><synonym>Ulcerative colitis</synonym><synonym>Ulcerative Colitis</synonym><synonym>Colitis Ulcerative</synonym><synonym>hemorrhagic colitis</synonym><synonym>Left-sided ulcerative colitis</synonym></entry>
+<entry Description="inflammation of connective tissue marked by skin rashes, joint pain and swelling, inflammation of the kidneys and inflammation of the tissue surrounding the heart." name="systemic lupus erythematosus" term="systemic lupus erythematosus" wikidataAltNames="SLE, Systemic lupus erythematosus, lupus, disseminated lupus erythematosus, Lupus Erythematosus, systemic, SLE - Lupus Erythematosus, systemic" wikidataURL="http://www.wikidata.org/entity/Q1485" wikipediaURL="https://en.wikipedia.org/wiki/Lupus" wikidataID="Q1485"><synonym>SLE</synonym><synonym>Systemic lupus erythematosus</synonym><synonym>lupus</synonym><synonym>disseminated lupus erythematosus</synonym><synonym>Lupus Erythematosus</synonym><synonym>systemic</synonym><synonym>SLE - Lupus Erythematosus</synonym><synonym>systemic</synonym></entry>
+<entry Description="inability to use spoken language" ICD-10_codes="F80.0" name="aphasia" term="aphasia" wikidataURL="http://www.wikidata.org/entity/Q2836" wikipediaURL="https://en.wikipedia.org/wiki/Aphasia" wikidataID="Q2836" />
+<entry Description="inability to use spoken language" ICD-10_codes="F80.1" name="aphasia" term="aphasia" wikidataURL="http://www.wikidata.org/entity/Q2836" wikipediaURL="https://en.wikipedia.org/wiki/Aphasia" wikidataID="Q2836" />
+<entry Description="inability to use spoken language" ICD-10_codes="F80.2" name="aphasia" term="aphasia" wikidataURL="http://www.wikidata.org/entity/Q2836" wikipediaURL="https://en.wikipedia.org/wiki/Aphasia" wikidataID="Q2836" />
+<entry Description="inability to use spoken language" ICD-10_codes="R47.0" name="aphasia" term="aphasia" wikidataURL="http://www.wikidata.org/entity/Q2836" wikipediaURL="https://en.wikipedia.org/wiki/Aphasia" wikidataID="Q2836" />
+<entry Description="decrease in number of red blood cells" name="anemia" term="anemia" wikidataAltNames="anaemia" wikidataURL="http://www.wikidata.org/entity/Q5445" wikipediaURL="https://en.wikipedia.org/wiki/Anemia" wikidataID="Q5445"><synonym>anaemia</synonym></entry>
+<entry Description="human viral infection" ICD-10_codes="B16" name="hepatitis B" term="hepatitis B" wikidataAltNames="Hepatitis B, hepatitis B infection, hepatitis type B, serum hepatitis, Viral Hepatitis B" wikidataURL="http://www.wikidata.org/entity/Q6853" wikipediaURL="https://en.wikipedia.org/wiki/Hepatitis_B" wikidataID="Q6853"><synonym>Hepatitis B</synonym><synonym>hepatitis B infection</synonym><synonym>hepatitis type B</synonym><synonym>serum hepatitis</synonym><synonym>Viral Hepatitis B</synonym></entry>
+<entry Description="human viral infection" ICD-10_codes="B18.0" name="hepatitis B" term="hepatitis B" wikidataAltNames="Hepatitis B, hepatitis B infection, hepatitis type B, serum hepatitis, Viral Hepatitis B" wikidataURL="http://www.wikidata.org/entity/Q6853" wikipediaURL="https://en.wikipedia.org/wiki/Hepatitis_B" wikidataID="Q6853"><synonym>Hepatitis B</synonym><synonym>hepatitis B infection</synonym><synonym>hepatitis type B</synonym><synonym>serum hepatitis</synonym><synonym>Viral Hepatitis B</synonym></entry>
+writing dictionary to /Users/pm286/workspace/cmdev/ami3/target/dictionary/create/disease.xml
+```
+// PMR the dictionary now has correct title and filename
