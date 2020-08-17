@@ -88,8 +88,9 @@ Note `createWordList()` is discussed in https://github.com/petermr/ami3/wiki/ami
 		return resultsElement;
 	}
 ```
-#### `ResultsElement searchWithDictionary(List<String> strings)` 
+#### `ResultsElement AMISearcher.searchWithDictionary(List<String> strings)` 
 ```
+org.contentmine.ami.plugins.AMISearcher:
 	public ResultsElement searchWithDictionary(List<String> strings) {
 		LOG.debug("SEARCH with dictionary");
 		ResultsElement resultsElement = new ResultsElement();
@@ -112,7 +113,12 @@ Note `createWordList()` is discussed in https://github.com/petermr/ami3/wiki/ami
 
 ```
 
-**NEED TO ADD SYNONYMS HERE**
 
-#### `
+#### `List<List<String>> getTrailingWords(String headWord)` (in DefaultStringDictionary)
+```
+	public List<List<String>> getTrailingWords(String headWord) {
+		return trailingWordsByLeadWord != null ? trailingWordsByLeadWord.get(headWord) : null;
+	}
+```
 
+#### adding synonyms
