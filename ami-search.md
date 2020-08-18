@@ -42,6 +42,14 @@ Options
                            Default: (1,20)
 ```
 
+## existing architecture
+
+The command `ami search` links (too many) separate subprocesses. It requires fulltext (`scholarly.html`) which is normally created from published documents (`fulltext.xml` or `fulltext.pdf`) by **`ami transform`**. 
+
+### ami transform
+
+
+
 ## dictionary
 Searches use dictionaries
 usage
