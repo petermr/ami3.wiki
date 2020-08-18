@@ -296,7 +296,39 @@ Not Yet Implemented
 	}
 ```
 
+### Example with flattening
 
+This allows you to collect all files of a given type, using glob. This can be used for sections, such as methods and abstract. The output is either a tree of files, or a CSV file with filenames and content.
+Typical test:
+```
+	/** extracts the flattened subtree of abstracts
+	 * and a summary.csv 
+	 * 
+	 * */
+	@Test
+	public void testSummarizeAbstracts() {
+		String root = "abstract";
+		String project = "battery10/";
+		File expectedDir = new File(TEST_BATTERY10+"."+"expected", project);
+		File targetDir = new File(TARGET_SUMMARY, project);
+		CMineTestFixtures.cleanAndCopyDir(TEST_BATTERY10, targetDir);
+		String cmd = "-vvv"
+				+ " -p "+targetDir
+				+ " --output " + "/"+root
+				+ " summary "
+				+ " --flatten"
+				+ " --outtype tab"
+				+ " --glob **/PMC*/sections/*_front/*_article-meta/*_abstract.xml"
+			;
+		AMI.execute(cmd);
+		AbstractAMITest.compareDirectories(targetDir, expectedDir);
+	}
+```
+On commandline:
+```
+ami -vvv -p myProject --output myoutput summary --flatten --outtype tab \
+     --glob **/PMC*/sections/*_front/*_article-meta/*_abstract.xml
+```
  
 
 
