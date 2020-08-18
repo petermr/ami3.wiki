@@ -138,3 +138,8 @@ output tree
 │       └── vectors.log
 ├── PMC4503998
 ```
+
+### aggregation of paths
+
+/Users/pm286/workspace/cmdev/ami3/src/test/resources/org/contentmine/ami/vector10/PMC4491181/svg/fulltext-page.4/paths.svg
+
