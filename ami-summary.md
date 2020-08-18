@@ -324,7 +324,9 @@ Typical test:
 		AbstractAMITest.compareDirectories(targetDir, expectedDir);
 	}
 ```
+
 On commandline:
+
 ```
 ami -vvv -p myProject --output myoutput summary --flatten --outtype tab \
      --glob **/PMC*/sections/*_front/*_article-meta/*_abstract.xml
