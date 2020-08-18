@@ -324,6 +324,7 @@ Typical test:
 		AbstractAMITest.compareDirectories(targetDir, expectedDir);
 	}
 ```
+```
 
 On commandline:
 
