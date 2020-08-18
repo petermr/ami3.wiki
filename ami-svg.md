@@ -141,7 +141,12 @@ output tree
 
 ### aggregation of paths
 
+Paths can be extracted from the SVG and will often represent diagrams. Example:
+
 <img src="https://github.com/petermr/ami3/blob/master/src/test/resources/org/contentmine/ami/vector10/PMC4491181/svg/fulltext-page.4/paths.svg"/>
 
+NOTE: 
+* the PDF contains small rectangles which are added by `appendRectangle()`. However this has not been debugged yet and so some are missing.
+* the letters and digits are not included. Note that the bold letters are not coded characters, but stroked glyphs which will need decoding.
 
 
