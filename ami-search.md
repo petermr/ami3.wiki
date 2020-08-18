@@ -44,9 +44,19 @@ Options
 
 ## existing architecture
 
-The command `ami search` links (too many) separate subprocesses. It requires fulltext (`scholarly.html`) which is normally created from published documents (`fulltext.xml` or `fulltext.pdf`) by **`ami transform`**. 
+The command `ami search` links (too many) separate subprocesses. It requires fulltext (`scholarly.html`) which is normally created from published documents (`fulltext.xml` or `fulltext.pdf`) by **`ami transform`**. The `scholarly.html` is then analysed with **`ami word`** to discover word frequencies ("word clouds"). Then it is searched (**`ami search`**) using **dictionaries** to create **`results`** subtrees. The `results` are then displayed as a "dashboard"  (**`dataTables`**) . Finally we run 1-D (***histograms***) and 2-D (***cooccurrence***) and plot the results.
 
-### ami transform
+## proposed new architecture
+
+The actions above will be highlighted as `picocli` commands. Most of the code already exists.
+
+### `ami transform`
+### `ami words`
+### `ami search`
+### `ami display --datatables`
+### `ami display --histogram and --cooccurrence`
+### `ami summary`
+
 
 
 
