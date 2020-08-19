@@ -1,4 +1,4 @@
-# ami search 
+# ami search!
 
 support material for `ami search`.
 
