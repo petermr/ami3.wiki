@@ -1,6 +1,8 @@
 
 ## Building from source
-...
+
+see https://github.com/petermr/ami3/INSTALL.md
+ 
 
 ## Releases and packages
 
