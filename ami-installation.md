@@ -1,7 +1,7 @@
 
 ## Building from source
 
-see https://github.com/petermr/ami3/INSTALL.md
+see https://github.com/petermr/ami3/blob/master/INSTALL.md
  
 
 ## Releases and packages
