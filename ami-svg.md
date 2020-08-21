@@ -149,4 +149,10 @@ NOTE:
 * the PDF contains small rectangles which are added by `appendRectangle()`. However this has not been debugged yet and so some are missing.
 * the letters and digits are not included. Note that the bold letters are not coded characters, but stroked glyphs which will need decoding.
 
+### bugs
+2020-08-21
+`appendRectangle` is used both to draw rectangles and clip. Because I don't understand the clipping fully, I disabled it. Occasionally it is real rectangles. So rectangles may be missing. Hmmm... 
+Maybe make all rects unfilled...
+
+
 
