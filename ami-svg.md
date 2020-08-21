@@ -149,36 +149,4 @@ NOTE:
 * the PDF contains small rectangles which are added by `appendRectangle()`. However this has not been debugged yet and so some are missing.
 * the letters and digits are not included. Note that the bold letters are not coded characters, but stroked glyphs which will need decoding.
 
-## extracting Vectors
-```
-	@Test
-	public void testExtractVectors() {
-		File projectDir = TEST_VECTOR;
-		File treeDir = new File(projectDir, "PMC4491181");
-		File targetDir = new File(TARGET_VECTOR, "create/");
-		CMineTestFixtures.cleanAndCopyDir(projectDir, targetDir);
-
-		String cmd = ""
-				+ " -vv"
-				+ " --forcemake"
-//				+ " -t " + treeDir
-				+ " -p " + targetDir
-				+ " pdfbox"
-				+ " --maxprimitives=100000"
-//				+ " --pages=4 5"
-				;
-		AMI.execute(cmd);
-
-		cmd = ""
-				+ " -vv"
-				+ " --forcemake"
-//				+ " -t " + treeDir
-				+ " -p " + projectDir
-				+ " svg"
-				+ " --panels xwidth=200,ywidth=100" // don't think the params work yet
-				;
-		AMI.execute(cmd);
-	}
-```	
-
 
