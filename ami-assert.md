@@ -13,6 +13,10 @@ Assert.assertEquals("files in directory ", 33, projectDir.listFiles().size());
 ```
 will test that the new directory has the right number of files. This tests the correctness of the code and also acts as a `regression test` to make sure that new enhancements don't introduce bugs. In `ami3` this could be:
 ```
-ami assert --message square_root expected=33 
-
- 
+ami -t my/project/PMC3211491 assert --message files_in_directory expected=33 --type=dir --count --expected=16
+```
+i.e 
+* analyze CTree `PMC3211491` in `my/project` as a directory
+* `--count` the number of files.
+* compare with the `--expected` value
+* throw an error if no corre 
